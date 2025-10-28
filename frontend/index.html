@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Café Gourmet - Os Melhores Cafés Especiais</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="logo">
+                <h1>☕ Café Gourmet</h1>
+            </div>
+            <div class="nav-links">
+                <a href="#home" class="nav-link">Início</a>
+                <a href="#produtos" class="nav-link">Produtos</a>
+                <a href="#sobre" class="nav-link">Sobre</a>
+                <div class="user-actions">
+                    <button id="btn-login" class="btn-login">Entrar</button>
+                    <a href="user.html" id="btn-minha-conta" class="btn-minha-conta" style="display: none;">
+                        Minha Conta
+                    </a>
+                    <button id="btn-carrinho" class="btn-carrinho">
+                        🛒 <span id="carrinho-count">0</span>
+                    </button>
+                </div>
+            </div>
+            <button class="menu-mobile" id="menu-mobile">☰</button>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h2 class="hero-title">Descubra o Sabor da Excelência</h2>
+                <p class="hero-subtitle">Cafés especiais selecionados das melhores regiões do Brasil</p>
+                <button class="btn-primary" onclick="scrollToProdutos()">Explorar Catálogo</button>
+            </div>
+            <div class="hero-features">
+                <div class="feature">
+                    <span>🚚</span>
+                    <p>Entrega Rápida</p>
+                </div>
+                <div class="feature">
+                    <span>☕</span>
+                    <p>Grãos Selecionados</p>
+                </div>
+                <div class="feature">
+                    <span>💳</span>
+                    <p>Pagamento Seguro</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Produtos Section -->
+        <section id="produtos" class="produtos">
+            <div class="container">
+                <h2 class="section-title">Nossos Cafés Especiais</h2>
+                <p class="section-subtitle">Selecione entre nossa variedade de cafés premium</p>
+                
+                <!-- Filtros -->
+                <div class="filtros">
+                    <button class="filtro-btn active" data-tipo="todos">Todos os Produtos</button>
+                    <button class="filtro-btn" data-tipo="grão">Café em Grão</button>
+                    <button class="filtro-btn" data-tipo="moído">Café Moído</button>
+                    <button class="filtro-btn" data-tipo="cápsula">Cápsulas</button>
+                </div>
+
+                <!-- Loading -->
+                <div id="loading" class="loading">
+                    <div class="spinner"></div>
+                    <p>Carregando produtos...</p>
+                </div>
+
+                <!-- Grid de Produtos -->
+                <div id="lista-produtos" class="grid-produtos">
+                    <!-- Produtos carregados via JavaScript -->
+                </div>
+
+                <!-- Mensagem sem produtos -->
+                <div id="sem-produtos" class="sem-produtos" style="display: none;">
+                    <h3>Nenhum produto encontrado</h3>
+                    <p>Tente alterar os filtros ou verifique novamente mais tarde.</p>
+                </div>
+                <!-- Adicione isto após os filtros na seção de produtos -->
+<div class="busca-container">
+    <div class="busca-input-group">
+        <input type="text" id="input-busca" placeholder="Buscar café por nome..." class="busca-input">
+        <button id="btn-busca" class="btn-busca">🔍</button>
+        <button id="btn-limpar-busca" class="btn-limpar-busca" style="display: none;">Limpar</button>
+    </div>
+    <div id="resultado-busca" class="resultado-busca"></div>
+</div>
+            </div>
+        </section>
+
+        <!-- Sobre Section -->
+        <section id="sobre" class="sobre">
+            <div class="container">
+                <h2 class="section-title">Sobre o Café Gourmet</h2>
+                <div class="sobre-content">
+                    <div class="sobre-text">
+                        <p>Somos apaixonados por café e dedicados a trazer os melhores grãos especiais diretamente para sua casa.</p>
+                        <p>Nossos cafés são selecionados cuidadosamente das melhores regiões produtoras do Brasil, garantindo qualidade e sabor incomparáveis.</p>
+                        <ul class="sobre-lista">
+                            <li>✅ Grãos 100% arábica</li>
+                            <li>✅ Torra artesanal</li>
+                            <li>✅ Embalagem à vácuo</li>
+                            <li>✅ Entrega em todo Brasil</li>
+                        </ul>
+                    </div>
+                    <div class="sobre-imagem">
+                        <div class="imagem-placeholder">
+                            <span>🌱</span>
+                            <p>Qualidade Garantida</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>☕ Café Gourmet</h3>
+                    <p>Os melhores cafés especiais direto para sua casa.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contato</h4>
+                    <p>contato@cafegourmet.com</p>
+                    <p>(11) 99999-9999</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Desenvolvido por</h4>
+                    <p>Rafael Neri Menezes</p>
+                    <p>Projeto Interdisciplinar 2</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Café Gourmet. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Login -->
+    <div id="modal-login" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Entrar na Minha Conta</h3>
+            <form id="form-login" class="auth-form">
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" placeholder="seu@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-senha">Senha</label>
+                    <input type="password" id="login-senha" placeholder="Sua senha" required>
+                </div>
+                <button type="submit" class="btn-primary btn-block">Entrar</button>
+            </form>
+            <div class="auth-switch">
+                <p>Não tem conta? <a href="#" id="link-cadastro">Cadastre-se</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Cadastro -->
+    <div id="modal-cadastro" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Criar Nova Conta</h3>
+            <form id="form-cadastro" class="auth-form">
+                <div class="form-group">
+                    <label for="cadastro-nome">Nome Completo</label>
+                    <input type="text" id="cadastro-nome" placeholder="Seu nome completo" required>
+                </div>
+                <div class="form-group">
+                    <label for="cadastro-email">Email</label>
+                    <input type="email" id="cadastro-email" placeholder="seu@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="cadastro-telefone">Telefone</label>
+                    <input type="tel" id="cadastro-telefone" placeholder="(11) 99999-9999" required>
+                </div>
+                <div class="form-group">
+                    <label for="cadastro-senha">Senha</label>
+                    <input type="password" id="cadastro-senha" placeholder="Mínimo 6 caracteres" required minlength="6">
+                </div>
+                <button type="submit" class="btn-primary btn-block">Criar Conta</button>
+            </form>
+            <div class="auth-switch">
+                <p>Já tem conta? <a href="#" id="link-login">Faça login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Carrinho -->
+    <div id="modal-carrinho" class="modal">
+        <div class="modal-content carrinho-modal">
+            <span class="close">&times;</span>
+            <h3>Meu Carrinho</h3>
+            <div id="carrinho-itens" class="carrinho-itens">
+                <!-- Itens do carrinho -->
+            </div>
+            <div class="carrinho-vazio" id="carrinho-vazio">
+                <p>Seu carrinho está vazio</p>
+                <button class="btn-secondary" onclick="scrollToProdutos()">Ver Produtos</button>
+            </div>
+            <div class="carrinho-total" id="carrinho-total" style="display: none;">
+                <div class="total-line">
+                    <span>Subtotal:</span>
+                    <span>R$ <span id="carrinho-subtotal">0,00</span></span>
+                </div>
+                <div class="total-line">
+                    <strong>Total:</strong>
+                    <strong>R$ <span id="carrinho-total-valor">0,00</span></strong>
+                </div>
+                <button id="btn-finalizar" class="btn-primary btn-block">Finalizar Pedido</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
+<!-- Modal de Pagamento - Versão Corrigida -->
+<div id="modal-pagamento" class="modal-pagamento-custom" style="display: none;">
+    <div class="modal-pagamento-backdrop" onclick="app.fecharModalPagamentoComConfirmacao()"></div>
+    <div class="modal-pagamento-content">
+        <div class="modal-pagamento-header">
+            <h2>🎯 Finalizar Pedido</h2>
+            <button class="modal-pagamento-close" onclick="app.fecharModalPagamentoComConfirmacao()">×</button>
+        </div>
+        
+        <div class="pagamento-container">
+            <!-- Resumo do Pedido -->
+            <div class="resumo-pedido">
+                <h3>📦 Resumo do Pedido</h3>
+                <div id="resumo-itens" class="resumo-itens">
+                    <!-- Itens serão preenchidos via JavaScript -->
+                </div>
+                <div class="resumo-totais">
+                    <div class="resumo-linha">
+                        <span>Subtotal:</span>
+                        <span id="resumo-subtotal">R$ 0,00</span>
+                    </div>
+                    <div class="resumo-linha">
+                        <span>Frete:</span>
+                        <span id="resumo-frete">R$ 10,00</span>
+                    </div>
+                    <div class="resumo-linha total">
+                        <span>Total:</span>
+                        <span id="resumo-total">R$ 0,00</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formas de Pagamento -->
+            <div class="formas-pagamento">
+                <h3>💳 Forma de Pagamento</h3>
+                
+                <div class="pagamento-options">
+                    <div class="forma-pagamento-option" data-forma="cartao">
+                        <div class="pagamento-icon">💳</div>
+                        <div class="pagamento-info">
+                            <strong>Cartão de Crédito</strong>
+                            <span>Até 4x sem juros</span>
+                        </div>
+                    </div>
+                    
+                    <div class="forma-pagamento-option" data-forma="pix">
+                        <div class="pagamento-icon">📱</div>
+                        <div class="pagamento-info">
+                            <strong>PIX</strong>
+                            <span>Pagamento instantâneo</span>
+                        </div>
+                    </div>
+                    
+                    <div class="forma-pagamento-option" data-forma="boleto">
+                        <div class="pagamento-icon">📄</div>
+                        <div class="pagamento-info">
+                            <strong>Boleto Bancário</strong>
+                            <span>Vencimento em 3 dias</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Informações Específicas do Pagamento -->
+                <div id="info-pagamento" class="info-pagamento" style="display: none;">
+                    <div id="info-pagamento-conteudo">
+                        <!-- Conteúdo será preenchido dinamicamente -->
+                    </div>
+                </div>
+
+                <!-- Ações -->
+                <div class="pagamento-actions">
+                    <button id="btn-voltar-carrinho" class="btn-secondary">
+                        ← Voltar ao Carrinho
+                    </button>
+                    <button id="btn-confirmar-pagamento" class="btn-primary" disabled>
+                        Confirmar Pagamento
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

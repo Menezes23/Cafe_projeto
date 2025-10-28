@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Conta - Café Gourmet</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/user.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="logo">
+                <a href="index.html" style="text-decoration: none; color: inherit;">
+                    <h1>☕ Café Gourmet</h1>
+                </a>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Início</a>
+                <a href="index.html#produtos" class="nav-link">Produtos</a>
+                <a href="index.html#sobre" class="nav-link">Sobre</a>
+                <div class="user-actions">
+                    <button id="btn-carrinho" class="btn-carrinho">
+                        🛒 <span id="carrinho-count">0</span>
+                    </button>
+                    <button id="btn-logout" class="btn-login">Sair</button>
+                </div>
+            </div>
+            <button class="menu-mobile" id="menu-mobile">☰</button>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="user-main">
+        <div class="container">
+            <!-- Breadcrumb -->
+            <nav class="breadcrumb">
+                <a href="index.html">Início</a>
+                <span>/</span>
+                <span>Minha Conta</span>
+            </nav>
+
+            <!-- Header do Usuário -->
+            <section class="user-header">
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <span>👤</span>
+                    </div>
+                    <div class="user-details">
+                        <h1 id="user-name">Carregando...</h1>
+                        <p id="user-email">carregando@email.com</p>
+                        <p class="user-since">Membro desde <span id="user-since">--/--/----</span></p>
+                    </div>
+                </div>
+                <div class="user-stats">
+                    <div class="stat-card">
+                        <span class="stat-number" id="total-pedidos">0</span>
+                        <span class="stat-label">Pedidos</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number" id="total-gasto">R$ 0</span>
+                        <span class="stat-label">Total Gasto</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Navegação das Abas -->
+            <nav class="user-tabs">
+                <button class="tab-btn active" data-tab="pedidos">Meus Pedidos</button>
+                <button class="tab-btn" data-tab="enderecos">Endereços</button>
+                <button class="tab-btn" data-tab="dados">Dados Pessoais</button>
+            </nav>
+
+            <!-- Conteúdo das Abas -->
+            <div class="tab-content">
+                <!-- ABA: MEUS PEDIDOS -->
+                <div id="tab-pedidos" class="tab-pane active">
+                    <div class="section-header">
+                        <h2>Histórico de Pedidos</h2>
+                        <button class="btn-secondary" onclick="userApp.recarregarPedidos()">
+                            🔄 Atualizar
+                        </button>
+                    </div>
+
+                    <div id="pedidos-loading" class="loading">
+                        <div class="spinner"></div>
+                        <p>Carregando seus pedidos...</p>
+                    </div>
+
+                    <div id="pedidos-container" class="pedidos-container">
+                        <!-- Pedidos serão carregados aqui -->
+                    </div>
+
+                    <div id="sem-pedidos" class="sem-pedidos" style="display: none;">
+                        <div class="empty-state">
+                            <span>📦</span>
+                            <h3>Nenhum pedido encontrado</h3>
+                            <p>Você ainda não realizou nenhum pedido. Que tal explorar nossos cafés?</p>
+                            <a href="index.html#produtos" class="btn-primary">Ver Produtos</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ABA: ENDEREÇOS -->
+                <div id="tab-enderecos" class="tab-pane">
+                    <div class="section-header">
+                        <h2>Meus Endereços</h2>
+                        <button class="btn-primary" onclick="userApp.mostrarModalEndereco()">
+                            ＋ Novo Endereço
+                        </button>
+                    </div>
+
+                    <div id="enderecos-loading" class="loading">
+                        <div class="spinner"></div>
+                        <p>Carregando seus endereços...</p>
+                    </div>
+
+                    <div id="enderecos-container" class="enderecos-grid">
+                        <!-- Endereços serão carregados aqui -->
+                    </div>
+
+                    <div id="sem-enderecos" class="sem-pedidos" style="display: none;">
+                        <div class="empty-state">
+                            <span>🏠</span>
+                            <h3>Nenhum endereço cadastrado</h3>
+                            <p>Adicione um endereço para receber seus pedidos.</p>
+                            <button class="btn-primary" onclick="userApp.mostrarModalEndereco()">
+                                Adicionar Endereço
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ABA: DADOS PESSOAIS -->
+                <div id="tab-dados" class="tab-pane">
+                    <div class="section-header">
+                        <h2>Dados Pessoais</h2>
+                    </div>
+
+                    <div class="dados-form-container">
+                        <form id="form-dados" class="dados-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="dados-nome">Nome Completo</label>
+                                    <input type="text" id="dados-nome" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="dados-telefone">Telefone</label>
+                                    <input type="tel" id="dados-telefone" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="dados-email">Email</label>
+                                <input type="email" id="dados-email" readonly>
+                                <small class="form-help">O email não pode ser alterado</small>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn-primary">Salvar Alterações</button>
+                                <button type="button" class="btn-secondary" onclick="userApp.cancelarEdicao()">
+                                    Cancelar
+                                </button>
+                            </div>
+                        </form>
+
+                        <div class="security-section">
+                            <h3>Segurança</h3>
+                            <div class="security-actions">
+                                <button class="btn-secondary" onclick="userApp.mostrarModalSenha()">
+                                    🔒 Alterar Senha
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>☕ Café Gourmet</h3>
+                    <p>Os melhores cafés especiais direto para sua casa.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contato</h4>
+                    <p>contato@cafegourmet.com</p>
+                    <p>(11) 99999-9999</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Desenvolvido por</h4>
+                    <p>Rafael Neri Menezes</p>
+                    <p>Projeto Interdisciplinar 2</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Café Gourmet. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Endereço -->
+    <div id="modal-endereco" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3 id="modal-endereco-titulo">Novo Endereço</h3>
+            <form id="form-endereco" class="auth-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="endereco-cep">CEP</label>
+                        <input type="text" id="endereco-cep" required maxlength="9">
+                    </div>
+                    <div class="form-group">
+                        <label for="endereco-numero">Número</label>
+                        <input type="text" id="endereco-numero" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="endereco-rua">Rua</label>
+                    <input type="text" id="endereco-rua" required>
+                </div>
+                <div class="form-group">
+                    <label for="endereco-bairro">Bairro</label>
+                    <input type="text" id="endereco-bairro" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="endereco-cidade">Cidade</label>
+                        <input type="text" id="endereco-cidade" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="endereco-estado">Estado</label>
+                        <select id="endereco-estado" required>
+                            <option value="">Selecione</option>
+                            <option value="AC">Acre</option>
+                            <option value="AL">Alagoas</option>
+                            <option value="AP">Amapá</option>
+                            <option value="AM">Amazonas</option>
+                            <option value="BA">Bahia</option>
+                            <option value="CE">Ceará</option>
+                            <option value="DF">Distrito Federal</option>
+                            <option value="ES">Espírito Santo</option>
+                            <option value="GO">Goiás</option>
+                            <option value="MA">Maranhão</option>
+                            <option value="MT">Mato Grosso</option>
+                            <option value="MS">Mato Grosso do Sul</option>
+                            <option value="MG">Minas Gerais</option>
+                            <option value="PA">Pará</option>
+                            <option value="PB">Paraíba</option>
+                            <option value="PR">Paraná</option>
+                            <option value="PE">Pernambuco</option>
+                            <option value="PI">Piauí</option>
+                            <option value="RJ">Rio de Janeiro</option>
+                            <option value="RN">Rio Grande do Norte</option>
+                            <option value="RS">Rio Grande do Sul</option>
+                            <option value="RO">Rondônia</option>
+                            <option value="RR">Roraima</option>
+                            <option value="SC">Santa Catarina</option>
+                            <option value="SP">São Paulo</option>
+                            <option value="SE">Sergipe</option>
+                            <option value="TO">Tocantins</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="endereco-principal">
+                    <label for="endereco-principal">Definir como endereço principal</label>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Salvar Endereço</button>
+                    <button type="button" class="btn-secondary" onclick="userApp.fecharModalEndereco()">
+                        Cancelar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Alterar Senha -->
+    <div id="modal-senha" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Alterar Senha</h3>
+            <form id="form-senha" class="auth-form">
+                <div class="form-group">
+                    <label for="senha-atual">Senha Atual</label>
+                    <input type="password" id="senha-atual" required>
+                </div>
+                <div class="form-group">
+                    <label for="nova-senha">Nova Senha</label>
+                    <input type="password" id="nova-senha" required minlength="6">
+                </div>
+                <div class="form-group">
+                    <label for="confirmar-senha">Confirmar Nova Senha</label>
+                    <input type="password" id="confirmar-senha" required minlength="6">
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Alterar Senha</button>
+                    <button type="button" class="btn-secondary" onclick="userApp.fecharModalSenha()">
+                        Cancelar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/user.js"></script>
+</body>
+</html>
